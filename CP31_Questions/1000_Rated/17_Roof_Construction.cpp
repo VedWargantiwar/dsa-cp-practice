@@ -8,26 +8,20 @@ using vll = vector<ll>;
 #define all(x) (x).begin(), (x).end()
 
 void solve() {
-    vi v = {1,2,3,4,5,6,7,0,8,9};
-    vi b = {4,6,3,2,0,8,9,1,7,5};
-    int x = 0;
-    for(int i = 0; i < 7;i++) x = max(v[i] ^ v[i + 1],x);
-    cout<<x<<'\n';
-    x = 0;
-    for(int i = 0; i < 7;i++) x = max(b[i] ^ b[i + 1],x);
-    cout<<x;
+    ll n; cin>>n;
+    ll p = 1;
+    while(p < n) p *= 2;
+    p /= 2;
+    for(int i = 1; i < p;i++) cout<<i<<' ';
+    cout<<0<<' ';
+    for(int i = p;i < n;i++) cout<<i<<' ';
+    cout<<'\n';
 }
 
 int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
-
-    int t;
-    cin >> t;
-
-    while (t--) {
-        solve();
-    }
-
+    ios::sync_with_stdio(0);
+    cin.tie(0), cout.tie(0);
+    int T = 1; cin >> T;
+    while(T--) solve();
     return 0;
 }

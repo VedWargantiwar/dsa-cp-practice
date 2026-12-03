@@ -12,18 +12,15 @@ void solve() {
     vll v(n);
     for(auto &i : v) cin>>i;
     sort(all(v));
-    int h = n - 2; int l = 2;
-    ll sb = v[n - 1]; ll sm = v[0] + v[1];
-    while(k > 0){
-        if(sb < sm) sb = v[h--];
-        else {
-            if(l + 2 < n) sm = v[l++] + v[l++];
-        }
-        k--;
-    }
-    ll s = 0;
-    for(int i = l; i <= h;i++) s += v[i];
-    cout<<s<<'\n';
+    vll a;
+    a.push_back(0);
+    for(int i = 0;i < n - 1;i += 2) a.push_back(a.back() + v[i] + v[i + 1]);
+    vll b;
+    b.push_back(0);
+    for(int i = n - 1 ; i >= 0; i--) b.push_back(b.back() + v[i]);
+    ll mn = b.back();
+    for(int i = 0;i <= k;i++) mn = min(mn,a[i] + b[k - i]);
+    cout<<b.back() - mn<<"\n";
 }
 
 int main() {
